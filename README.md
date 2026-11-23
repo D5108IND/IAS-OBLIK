@@ -16,20 +16,90 @@
 ## Стек
 Python 3.11+, Flask, Flask-SQLAlchemy, Flask-Login, Flask-WTF, PostgreSQL 16, HTML/CSS/JavaScript, Jinja2, Docker Compose.
 
-## Отримання вихідних файлів
-Завантажте `IAS_OBLIK_project.zip` з цього репозиторію та розпакуйте архів. Повна інструкція запуску міститься у файлі `ias_oblik/README.md` всередині архіву.
+## Структура
+```text
+ias_oblik/
+├── app.py
+├── config.py
+├── seed_admin.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+├── README.md
+├── database/schema.sql
+├── static/css/style.css
+├── static/js/app.js
+└── templates/
+    ├── base.html
+    ├── login.html
+    ├── dashboard.html
+    ├── documents.html
+    ├── document_form.html
+    ├── document_detail.html
+    ├── users.html
+    ├── audit.html
+    └── error.html
+```
 
-## Швидкий запуск (Windows PowerShell)
+## Запуск (Windows PowerShell)
+1. Встановити Python 3.11+ і Docker Desktop.
+2. У корені проєкту:
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 Copy-Item .env.example .env
+```
+3. Запустити PostgreSQL:
+```powershell
 docker compose up -d db
+docker compose ps
+```
+Схема застосовується автоматично під час першої ініціалізації тому PostgreSQL. `docker compose down -v` видаляє дані — не виконуйте, якщо вони потрібні.
+4. Створити адміністратора:
+```powershell
 python seed_admin.py
+```
+Вкажіть логін, ПІБ і пароль не коротше 12 символів.
+5. Запустити застосунок:
+```powershell
 python app.py
 ```
 Відкрити http://127.0.0.1:5000
 
-## Безпека
-Не завантажуйте `.env`, паролі, резервні копії БД або реальні документи. Репозиторій є публічним; використовуйте лише синтетичні демонстраційні дані. Перед будь-яким реальним використанням потрібні аудит безпеки, належне розгортання та погодження.
+## Підключення до наявного PostgreSQL
+Створіть базу `ias_oblik`, виконайте `database/schema.sql`, а в `.env` задайте:
+```text
+DATABASE_URL=postgresql+psycopg://USER:PASSWORD@localhost:5432/ias_oblik
+```
+Після цього встановіть залежності, створіть адміністратора й запустіть застосунок.
+
+## Ролі
+| Роль | Права |
+|---|---|
+| `admin` | Усі операції, видалення документів, керування користувачами, аудит |
+| `operator` | Створення, перегляд і редагування документів |
+| `viewer` | Перегляд, пошук, фільтри, експорт |
+
+## Перевірка роботи
+1. Увійти адміністратором, створити оператора і користувача перегляду.
+2. Додати тестовий документ із вигаданими даними.
+3. Перевірити пошук, фільтри, редагування статусу і строку.
+4. Перевірити показник прострочення, експорт CSV і журнал аудиту.
+5. Увійти як `viewer` і перевірити заборону операцій зміни.
+
+## Публікація на GitHub
+Створіть порожній репозиторій `ias-oblik`, потім у папці проєкту:
+```bash
+git init
+git add .
+git commit -m "Initial release: IAS Oblik"
+git branch -M main
+git remote add origin https://github.com/ВАШ_ЛОГІН/ias-oblik.git
+git push -u origin main
+```
+Не завантажуйте `.env`, паролі, бази даних або реальні документи. Після push скопіюйте адресу репозиторію та надішліть її у WhatsApp-групу.
+
+## Подальше вдосконалення
+Для production потрібні міграції БД (Alembic), резервне копіювання, MFA, політики паролів, тестування, централізоване журналювання, HTTPS і WSGI-сервер. Додатково можна реалізувати вкладення, погодження, номенклатуру справ і повнотекстовий пошук.
