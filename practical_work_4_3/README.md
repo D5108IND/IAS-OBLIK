@@ -4,16 +4,15 @@
 
 ## Файли
 
-- [house_prices_regression.ipynb](./house_prices_regression.ipynb) — повний Jupyter Notebook: завантаження й аналіз даних, попередня обробка, навчання моделей, оцінювання та графіки.
+- [house_prices_regression.ipynb](./house_prices_regression.ipynb) — повний Jupyter Notebook: аналіз даних, попередня обробка, навчання моделей, оцінювання та графіки.
+- [train.csv](./train.csv) — навчальний набір даних (1460 рядків, 81 стовпець).
 - [requirements.txt](./requirements.txt) — перелік Python-залежностей.
 
-## Набір даних
+## Джерело даних
 
-Використовується відкритий навчальний набір Kaggle **House Prices: Advanced Regression Techniques**:
+**House Prices: Advanced Regression Techniques** — [сторінка набору даних на Kaggle](https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data).
 
-https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data
-
-Завантажте файл `train.csv` зі сторінки Data та розмістіть його в цій самій папці, що й ноутбук. Файл із даними не включено до репозиторію: його потрібно отримати безпосередньо з Kaggle відповідно до умов платформи та змагання.
+Файл `train.csv` уже включено до цієї папки репозиторію, тому окремо завантажувати його для запуску ноутбука не потрібно. У метаданих Kaggle для цього набору даних зазначено ліцензію MIT. Копія навчального CSV взята з публічного дзеркала GitHub: [djeada/Kaggle-House-Prices/data/train.csv](https://github.com/djeada/Kaggle-House-Prices/blob/main/data/train.csv).
 
 ## Запуск локально
 
@@ -30,7 +29,11 @@ https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/
    python -m venv .venv
    ```
 
-   Windows PowerShell: `.venv\\Scripts\\Activate.ps1`
+   Windows PowerShell:
+
+   ```powershell
+   .venv\\Scripts\\Activate.ps1
+   ```
 
 3. Встановіть залежності:
 
@@ -38,15 +41,13 @@ https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/
    pip install -r requirements.txt
    ```
 
-4. Завантажте `train.csv` з Kaggle та покладіть у папку `practical_work_4_3`.
-
-5. Запустіть Jupyter:
+4. Запустіть Jupyter:
 
    ```bash
    jupyter notebook
    ```
 
-6. Відкрийте `house_prices_regression.ipynb` та виконайте комірки послідовно зверху вниз.
+5. Відкрийте `house_prices_regression.ipynb` та виконайте комірки послідовно зверху вниз.
 
 ## Методи
 
