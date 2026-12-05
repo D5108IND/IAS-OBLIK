@@ -1,0 +1,57 @@
+# Практична робота № 4.3 — Регресія на наборі даних Kaggle
+
+Практична робота з використання методів машинного навчання для прогнозування вартості житлової нерухомості.
+
+## Файли
+
+- [house_prices_regression.ipynb](./house_prices_regression.ipynb) — повний Jupyter Notebook: завантаження й аналіз даних, попередня обробка, навчання моделей, оцінювання та графіки.
+- [requirements.txt](./requirements.txt) — перелік Python-залежностей.
+
+## Набір даних
+
+Використовується відкритий навчальний набір Kaggle **House Prices: Advanced Regression Techniques**:
+
+https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data
+
+Завантажте файл `train.csv` зі сторінки Data та розмістіть його в цій самій папці, що й ноутбук. Файл із даними не включено до репозиторію: його потрібно отримати безпосередньо з Kaggle відповідно до умов платформи та змагання.
+
+## Запуск локально
+
+1. Клонуйте репозиторій:
+
+   ```bash
+   git clone https://github.com/D5108IND/IAS-OBLIK.git
+   cd IAS-OBLIK/practical_work_4_3
+   ```
+
+2. Створіть віртуальне середовище:
+
+   ```bash
+   python -m venv .venv
+   ```
+
+   Windows PowerShell: `.venv\\Scripts\\Activate.ps1`
+
+3. Встановіть залежності:
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. Завантажте `train.csv` з Kaggle та покладіть у папку `practical_work_4_3`.
+
+5. Запустіть Jupyter:
+
+   ```bash
+   jupyter notebook
+   ```
+
+6. Відкрийте `house_prices_regression.ipynb` та виконайте комірки послідовно зверху вниз.
+
+## Методи
+
+У ноутбуці порівнюються Linear Regression, Ridge Regression, Lasso Regression та Decision Tree Regressor.
+
+Метрики оцінювання: R², MSE та RMSE.
+
+> Числові метрики та графіки формуються під час запуску ноутбука, а не задаються наперед.
